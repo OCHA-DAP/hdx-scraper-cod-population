@@ -77,8 +77,211 @@ reference_year_exceptions:
   "som_pplp_adm1_v2.csv": 2014
   "som_pplp_adm2_v2.csv": 2014
 
+# Source names that differ from those in the global p-codes
+admin_name_mappings:
+  1:
+    "EGY|Sharkia": "EGY.007"  # Sharqia
+    "EGY|Kalyoubia": "EGY.008"  # Qalyubia
+    "EGY|Kafr El-Shikh": "EGY.009"  # Kafr El Sheikh
+    "EGY|Menoufia": "EGY.011"  # Monufia
+    "EGY|Behera": "EGY.012"  # Beheira
+    "EGY|Suhag": "EGY.019"  # Sohag
+    "EGY|North Sinai": "EGY.026"  # North Sinia
+    "EGY|South Sinai": "EGY.027"  # South Sinia
+    "MLI|Tombouctou": "MLI.006"  # Timbuktu
+    "MOZ|Maputo City": "MOZ.011"  # Cidade de Maputo
+    "MRT|Hodh El Chargi": "MRT.001"  # Hodh Chargui
+    "MRT|Guidimakha": "MRT.010"  # Guidimagha
+    "MRT|Tris-Zemmour": "MRT.011"  # Tiris Zemmour
+    "SAU|Al Madinah": "SAU.003"  # Al Madinah Al Munawwarah
+    "SAU|Al Quassim": "SAU.004"  # Al Qaseem
+    "SAU|Ar Riyad": "SAU.005"  # Riyadh
+    "SAU|Jizan": "SAU.009"  # Jazan
+    "SAU|Makkah": "SAU.010"  # Makkah Al Mukarramah
+    "STP|Príncipe": "STP.001"  # Príncipe (Autonomous Region)
+  2:
+    "BEN|Boukombe": "BEN.002.001"  # Boukoumbé
+    "BEN|Kobli": "BEN.002.002"  # Cobli
+    "BEN|Toucountouna": "BEN.002.009"  # Toukountouna
+    "BEN|Klouekanme": "BEN.006.004"  # Klouékanmey
+    "BEN|Toviklin": "BEN.006.006"  # Tovikliin
+    "BEN|Akpo-Misserete": "BEN.010.004"  # Akpro-Missérété
+    "BEN|Seme-Kpodji": "BEN.010.009"  # Sèmè-Podji
+    "BEN|Zagnanado": "BEN.012.008"  # Zangnanado
+    "BEN|Zogbodomey": "BEN.012.009"  # Zogbodomè
+    # Now in Saint-Georges, which was split from the source's Cayenne
+    "GUF.001|Camopi": "GUF.003.004"
+    "GUF.001|Ouanary": "GUF.003.003"
+    "GUF.001|Régina": "GUF.003.001"
+    "GUF.001|Saint-Georges": "GUF.003.002"
+    "MAR|Mediouna Province": "MAR.004.005"  # Médiouna
+    "MAR|Nouaceur Province": "MAR.004.007"  # Nouaceur
+    "MAR|Inezgane Ait Melloul Prefecture": "MAR.009.003"  # Inezgane-Aït Melloul
+    "MLI|Abeibara": "MLI.008.002"  # Abelbara
+    "MLI|Bafoulabe": "MLI.001.002"  # Bafoulebe
+    "MLI|Gourma-Rharous": "MLI.006.005"  # Rharous
+    # Soumpi. Operational presence has the name Niafunké with this p-code
+    "MLI|Niafunke": "MLI.006.004"
+    "MLI|Tombouctou": "MLI.006.001"  # Timbuktu
+    # Now in regions that were split from the source's region
+    "MLI.001|Diema": "MLI.011.002"
+    "MLI.001|Diéma": "MLI.011.002"
+    "MLI.001|Kita": "MLI.012.001"
+    "MLI.001|Nioro": "MLI.011.001"
+    "MLI.002|Dioila": "MLI.013.001"
+    "MLI.002|Nara": "MLI.014.001"
+    "MLI.003|Bougouni": "MLI.015.001"
+    "MLI.003|Kolondieba": "MLI.015.003"
+    "MLI.003|Koutiala": "MLI.016.001"
+    "MLI.003|Yanfolila": "MLI.015.002"
+    "MLI.003|Yorosso": "MLI.016.002"
+    "MLI.004|San": "MLI.017.001"
+    "MLI.004|Tominian": "MLI.017.002"
+    "MLI.005|Bandiagara": "MLI.019.001"
+    "MLI.005|Bankass": "MLI.019.003"
+    "MLI.005|Douentza": "MLI.018.001"
+    "MLI.005|Koro": "MLI.019.002"
+    "MLI.007|Menaka": "MLI.010.001"
+    "MLI.007|Ménaka": "MLI.010.001"
+    "MOZ|Nacala": "MOZ.003.017"  # Nacala Porto
+    "MOZ|Cidade De Quelimane": "MOZ.004.001"  # Quelimane
+    "MOZ|Zumbu": "MOZ.005.013"  # Zumbo
+    "MOZ|Maxixe": "MOZ.008.010"  # Cidade da Maxixe
+    "MOZ|Cidade De Xai-Xai": "MOZ.009.001"  # Xai-Xai
+    "MOZ|Mandlakaze": "MOZ.009.009"  # Mandlakazi
+    "MTQ|Lamentin": "MTQ.001.002"  # Le Lamentin
+    "MTQ|Ajoupa-Bouillon": "MTQ.002.001"  # L'Ajoupa-Bouillon
+    "MTQ|Lorrain": "MTQ.002.005"  # Le Lorrain
+    "MTQ|Marigot": "MTQ.002.007"  # Le Marigot
+    "MTQ|Robert": "MTQ.002.008"  # Le Robert
+    "MTQ|Trinité": "MTQ.002.010"  # La Trinité
+    "MTQ|Anses-D'arlet": "MTQ.003.001"  # Les Anses-d'Arlet
+    "MTQ|Diamant": "MTQ.003.002"  # Le Diamant
+    "MTQ|François": "MTQ.003.004"  # Le François
+    "MTQ|Marin": "MTQ.003.005"  # Le Marin
+    "MTQ|Trois-Îlets": "MTQ.003.011"  # Les Trois-Îlets
+    "MTQ|Vauclin": "MTQ.003.012"  # Le Vauclin
+    "MTQ|Carbet": "MTQ.004.001"  # Le Carbet
+    "MTQ|Morne-Rouge": "MTQ.004.004"  # Le Morne-Rouge
+    "MTQ|Prêcheur": "MTQ.004.005"  # Le Prêcheur
+    "MTQ|Morne-Vert": "MTQ.004.007"  # Le Morne-Vert
+    "PHL|Compostela Valley": "PHL.011.004"  # Davao de Oro (Compostela Valley)
+    "POL|Ostroleka": "POL.007.038"  # M. Ostrołęka
+
+# Leave p-codes blank as the source's units or codes are not those in the global p-codes
+no_pcode_countries:
+  - "AZE"  # 11 economic regions in the source, 74 districts in the global p-codes
+  - "PAK"  # Codes differ eg. PK2 is Khyber Pakhtunkhwa in the source, was Balochistan in the COD
+
+# Match on names only as source p-codes are for other places in the global p-codes
 matching_exceptions:
-  - "AZE"
+  - "JAM"
+  - "MLI"
+  - "MOZ"
+  - "MRT"
+  - "URY"
+
+# Units in the global p-codes whose boundaries differ clearly from those that the
+# source uses: at least 25% of the old unit is now in other units or at least 25% of
+# the current unit was in other units. P-codes are left blank for these. Units that
+# changed less or are not known to have changed keep their p-codes
+changed_pcodes:
+  AGO:
+    [
+      AGO.001.004, AGO.001.006, AGO.001.007, AGO.002.001, AGO.002.004, AGO.002.010,
+      AGO.002.011, AGO.002.012, AGO.002.013, AGO.002.017, AGO.003.002, AGO.003.008,
+      AGO.003.016, AGO.003.017, AGO.003.020, AGO.003.022, AGO.004.001, AGO.004.002,
+      AGO.004.003, AGO.005.001, AGO.005.006, AGO.005.008, AGO.006.002, AGO.006.004,
+      AGO.006.005, AGO.006.009, AGO.007.006, AGO.007.007, AGO.007.008, AGO.007.011,
+      AGO.007.014, AGO.008.002, AGO.008.003, AGO.008.004, AGO.008.009, AGO.009.007,
+      AGO.009.017, AGO.009.018, AGO.010.005, AGO.010.006, AGO.010.013, AGO.010.014,
+      AGO.011.006, AGO.011.011, AGO.011.018, AGO.011.019, AGO.011.022, AGO.013,
+      AGO.013.001, AGO.013.002, AGO.014.003, AGO.014.007, AGO.014.008, AGO.014.009,
+      AGO.014.013, AGO.014.014, AGO.014.019, AGO.015.007, AGO.015.010, AGO.015.012,
+      AGO.016.005, AGO.017.002, AGO.017.003, AGO.017.004, AGO.017.013, AGO.017.016,
+      AGO.017.022, AGO.018, AGO.018.007, AGO.019.008, AGO.020.002, AGO.020.006,
+      AGO.020.009, AGO.020.011, AGO.020.017, AGO.021.001, AGO.021.005, AGO.021.006,
+      AGO.021.010
+    ]
+  BDI:
+    [
+      BDI.001, BDI.001.002, BDI.001.003, BDI.001.004, BDI.001.005, BDI.001.006,
+      BDI.001.007, BDI.002, BDI.002.001, BDI.002.002, BDI.002.003, BDI.002.004,
+      BDI.002.005, BDI.002.006, BDI.002.007, BDI.002.008, BDI.002.009, BDI.002.010,
+      BDI.002.011, BDI.003, BDI.003.001, BDI.003.002, BDI.003.003, BDI.003.004,
+      BDI.003.005, BDI.003.006, BDI.003.007, BDI.004, BDI.004.001, BDI.004.002,
+      BDI.004.003, BDI.004.004, BDI.004.005, BDI.004.006, BDI.004.007, BDI.004.008,
+      BDI.005, BDI.005.001, BDI.005.002, BDI.005.003, BDI.005.004, BDI.005.005,
+      BDI.005.006, BDI.005.007, BDI.005.008, BDI.005.009
+    ]
+  CAF:
+    [
+      CAF.003, CAF.006.001, CAF.007, CAF.008, CAF.010.001, CAF.010.002, CAF.012.001,
+      CAF.016.001, CAF.019.001
+    ]
+  COD:
+    [
+      COD.019.001  # Kolwezi. Population is 0 as it is counted in Mutshatsha
+    ]
+  ETH:
+    [
+      ETH.001, ETH.001.004, ETH.001.005, ETH.002.003, ETH.003.007, ETH.004.014,
+      ETH.008.009, ETH.014.003
+    ]
+  GUF:
+    [
+      GUF.001  # Cayenne. Includes what is now Saint-Georges in the source
+    ]
+  MDG:
+    [
+      MDG.012, MDG.020.003
+    ]
+  MLI:
+    [
+      MLI.001, MLI.001.001, MLI.001.002, MLI.002, MLI.002.001, MLI.002.004, MLI.003,
+      MLI.003.001, MLI.003.002, MLI.004.001, MLI.004.002, MLI.004.004, MLI.005,
+      MLI.005.001, MLI.005.003, MLI.006, MLI.006.001, MLI.006.002, MLI.006.003,
+      MLI.006.004, MLI.006.005, MLI.007.001, MLI.007.002, MLI.007.003, MLI.008.001,
+      MLI.008.003, MLI.008.004, MLI.010.001, MLI.011.001, MLI.011.002, MLI.012.001,
+      MLI.013.001, MLI.014.001, MLI.015.001, MLI.015.003, MLI.016.001, MLI.016.002,
+      MLI.017.001, MLI.017.002, MLI.018.001, MLI.019.001, MLI.019.003, MLI.020,
+      MLI.020.001
+    ]
+  MOZ:
+    [
+      MOZ.001.001, MOZ.001.004, MOZ.002.005, MOZ.002.007, MOZ.003.001, MOZ.003.017,
+      MOZ.003.020, MOZ.004.001, MOZ.004.007, MOZ.004.009, MOZ.005.001, MOZ.005.003,
+      MOZ.005.004, MOZ.006.001, MOZ.009.001, MOZ.009.004, MOZ.009.012, MOZ.009.014
+    ]
+  PRY:
+    [
+      PRY.002.001, PRY.002.003, PRY.003.013, PRY.003.014, PRY.010.008, PRY.014.001,
+      PRY.015.001, PRY.015.003, PRY.016.006, PRY.017.001
+    ]
+  VNM:
+    [
+      VNM.012, VNM.013, VNM.014, VNM.020, VNM.022, VNM.023, VNM.025, VNM.026, VNM.027,
+      VNM.028, VNM.029, VNM.030, VNM.031, VNM.033, VNM.034
+    ]
+# Changed admin 2s of which at least 25% is now in another admin 1, so the admin 1
+# p-code is also left blank
+changed_pcodes_other_admin1:
+  [
+    AGO.001.007, AGO.005.001, AGO.013.001, AGO.013.002, AGO.014.019, ETH.001.004,
+    MLI.004.002, MLI.005.003, MLI.006.001
+  ]
+
+# Leave all p-codes blank for these admin 2s
+no_pcode_admin2s:
+  - "GHA|EAST GONJA"  # Has the p-code of Oti region (GH10) but is in Savannah (GH11)
+
+# Leave only admin 2 p-codes blank as the source has each pair's p-codes the other way
+# round from the global p-codes
+no_admin2_pcode_admin2s:
+  - "CAF|Boganangone"
+  - "CAF|Boganda"
+  - "MWI|Zomba City"
+  - "MWI|Zomba District"
 
 non_latin_alphabets:
   - "ar"

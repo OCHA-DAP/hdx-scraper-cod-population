@@ -23,6 +23,8 @@ from hdx.utilities.dictandlist import (
 from hdx.utilities.retriever import Retrieve
 from pandas import DataFrame, isna, read_csv, read_excel
 
+from hdx.scraper.cod_population.changed_pcodes import blank_changed_pcodes
+
 logger = logging.getLogger(__name__)
 
 
@@ -366,9 +368,17 @@ class CODPopulation:
 
     def get_pcodes(self) -> None:
         for admin_level in [1, 2]:
-            admin = AdminLevel(admin_level=admin_level, retriever=self._retriever)
+            admin_config = {
+                "admin_name_mappings": self._configuration["admin_name_mappings"].get(
+                    admin_level, {}
+                )
+            }
+            admin = AdminLevel(
+                admin_config, admin_level=admin_level, retriever=self._retriever
+            )
             admin.setup_from_url()
-            admin.load_pcode_formats()
+            admin.load_legacy_pcodes()
+            admin.load_legacy_pcode_formats()
             self._admins.append(admin)
 
     def generate_hapi_dataset(self) -> Dataset:
@@ -492,14 +502,35 @@ class CODPopulation:
                         else:
                             adm_codes = [row["ADM1_PCODE"], row["ADM2_PCODE"]]
                         adm_names = ["", ""]
+                        admin2_key = f"{country_iso}|{provider_admin2_name}"
                         try:
-                            _, warnings = complete_admins(
-                                self._admins,
+                            if (
+                                country_iso in self._configuration["no_pcode_countries"]
+                                or admin2_key in self._configuration["no_pcode_admin2s"]
+                            ):
+                                adm_codes = ["", ""]
+                                warnings = []
+                            else:
+                                _, warnings = complete_admins(
+                                    self._admins,
+                                    country_iso,
+                                    provider_adm_names,
+                                    adm_codes,
+                                    adm_names,
+                                    fuzzy_match=False,
+                                )
+                            if (
+                                admin2_key
+                                in self._configuration["no_admin2_pcode_admin2s"]
+                            ):
+                                adm_codes[1] = ""
+                                adm_names[1] = ""
+                            blank_changed_pcodes(
+                                self._configuration,
                                 country_iso,
-                                provider_adm_names,
+                                admin_level,
                                 adm_codes,
                                 adm_names,
-                                fuzzy_match=False,
                             )
                         except IndexError:
                             adm_codes = ["", ""]

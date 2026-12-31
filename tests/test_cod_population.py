@@ -254,6 +254,10 @@ class TestCODPopulation:
             ("MWI", "MW3", "Southern", "MW303", "Zomba City"): ("MWI.003", ""),
             ("SAU", "SA02", "Makkah", None, None): ("SAU.010", ""),
             ("BEN", "BJ02", "Atacora", "BJ0203", "Kobli"): ("BEN.002", "BEN.002.002"),
+            ("COD", "CD72", "Lualaba", "CD7201", "Kolwezi"): ("COD.019", ""),
+            ("GUF", "GF1", "Cayenne", None, None): ("", ""),
+            ("GUF", "GF01", "Cayenne", "GF1304", "Kourou"): ("GUF.001", "GUF.001.002"),
+            ("GUF", "GF01", "Cayenne", "GF1356", "Camopi"): ("GUF.003", "GUF.003.004"),
         }
         with (
             HDXErrorHandler() as error_handler,

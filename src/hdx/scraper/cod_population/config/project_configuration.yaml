@@ -109,6 +109,11 @@ admin_name_mappings:
     "BEN|Seme-Kpodji": "BEN.010.009"  # Sèmè-Podji
     "BEN|Zagnanado": "BEN.012.008"  # Zangnanado
     "BEN|Zogbodomey": "BEN.012.009"  # Zogbodomè
+    # Now in Saint-Georges, which was split from the source's Cayenne
+    "GUF.001|Camopi": "GUF.003.004"
+    "GUF.001|Ouanary": "GUF.003.003"
+    "GUF.001|Régina": "GUF.003.001"
+    "GUF.001|Saint-Georges": "GUF.003.002"
     "MAR|Mediouna Province": "MAR.004.005"  # Médiouna
     "MAR|Nouaceur Province": "MAR.004.007"  # Nouaceur
     "MAR|Inezgane Ait Melloul Prefecture": "MAR.009.003"  # Inezgane-Aït Melloul
@@ -214,10 +219,18 @@ changed_pcodes:
       CAF.003, CAF.006.001, CAF.007, CAF.008, CAF.010.001, CAF.010.002, CAF.012.001,
       CAF.016.001, CAF.019.001
     ]
+  COD:
+    [
+      COD.019.001  # Kolwezi. Population is 0 as it is counted in Mutshatsha
+    ]
   ETH:
     [
       ETH.001, ETH.001.004, ETH.001.005, ETH.002.003, ETH.003.007, ETH.004.014,
       ETH.008.009, ETH.014.003
+    ]
+  GUF:
+    [
+      GUF.001  # Cayenne. Includes what is now Saint-Georges in the source
     ]
   MDG:
     [

@@ -1,3 +1,4 @@
+import csv
 from os.path import join
 
 from hdx.api.utilities.hdx_error_handler import HDXErrorHandler
@@ -234,3 +235,78 @@ class TestCODPopulation:
                 ),
                 join(temp_folder, "hdx_hapi_population_global_non_hrp.csv"),
             )
+
+    def test_admin_matching(self, configuration, read_dataset, input_dir):
+        """Test name mappings and countries which are matched on names or have no p-codes"""
+        places = {
+            ("MOZ", "MZ01", "Cabo Delgado", None, None): ("MOZ.002", ""),
+            ("MOZ", "MZ08", "Inhambane", "MZ0810", "Maxixe"): (
+                "MOZ.008",
+                "MOZ.008.010",
+            ),
+            ("MLI", "ML09", "Bamako", "ML0901", "Bamako"): ("MLI.020", ""),
+            ("URY", "UY12", "Rivera", None, None): ("URY.013", ""),
+            ("JAM", "JM07", "Portland", None, None): ("JAM.005", ""),
+            ("MRT", "MR01", "Hodh El Chargi", None, None): ("MRT.001", ""),
+            ("PAK", "PK8", "Sindh", "PK804", "Hyderabad"): ("", ""),
+            ("AZE", "AZ02", "Absheron", None, None): ("", ""),
+            ("GHA", "GH10", "NORTHERN", None, "EAST GONJA"): ("", ""),
+            ("MWI", "MW3", "Southern", "MW303", "Zomba City"): ("MWI.003", ""),
+            ("SAU", "SA02", "Makkah", None, None): ("SAU.010", ""),
+            ("BEN", "BJ02", "Atacora", "BJ0203", "Kobli"): ("BEN.002", "BEN.002.002"),
+        }
+        with (
+            HDXErrorHandler() as error_handler,
+            temp_dir("Test_cod_population_matching") as temp_folder,
+            Download(user_agent="test") as downloader,
+        ):
+            retriever = Retrieve(
+                downloader=downloader,
+                fallback_dir=temp_folder,
+                saved_dir=input_dir,
+                temp_dir=temp_folder,
+                save=False,
+                use_saved=True,
+            )
+            cod_population = CODPopulation(
+                configuration, retriever, temp_folder, error_handler
+            )
+            cod_population.data = {1: [], 2: []}
+            for i, place in enumerate(places):
+                iso3, adm1_pcode, adm1_name, adm2_pcode, adm2_name = place
+                cod_population.data[2 if adm2_name else 1].append(
+                    {
+                        "ISO3": iso3,
+                        "has_hrp": "N",
+                        "in_gho": "N",
+                        "ADM1_PCODE": adm1_pcode,
+                        "ADM1_NAME": adm1_name,
+                        "ADM2_PCODE": adm2_pcode,
+                        "ADM2_NAME": adm2_name,
+                        "Gender": "all",
+                        "Age_range": "all",
+                        "Age_min": None,
+                        "Age_max": None,
+                        "Population": i,
+                        "Reference_year": 2020,
+                        "dataset_hdx_id": "",
+                        "resource_hdx_id": "",
+                    }
+                )
+            cod_population.metadata["countries"] = ["CAF"]
+            cod_population.metadata["reference_year"] = {2020}
+            cod_population.generate_hapi_dataset()
+
+            path = join(temp_folder, "hdx_hapi_population_global_non_hrp.csv")
+            with open(path, encoding="utf-8-sig") as f:
+                codes = {
+                    int(row["population"]): (row["admin1_code"], row["admin2_code"])
+                    for row in csv.DictReader(f)
+                }
+            assert [codes[i] for i in range(len(places))] == list(places.values())
+
+            for i, admin in enumerate(cod_population._admins):
+                mappings = configuration["admin_name_mappings"][i + 1]
+                for key, pcode in mappings.items():
+                    assert pcode in admin.pcode_to_name, key
+                    assert admin.pcode_to_iso3[pcode] == key[:3]
